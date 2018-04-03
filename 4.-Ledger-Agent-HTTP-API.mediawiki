@@ -9,6 +9,7 @@ ledgerEventService	POST /ledger-agents/{agent}/events	Request the addition of an
 ledgerBlockService	GET /ledger-agents/{agent}/blocks	Get a specific block from the ledger.
 ledgerQueryService	GET /ledger-agents/{agent}/query	Query the current state of the ledger.
 
+
 4.1 Discovering Service Endpoints
 A website may provide service endpoint discover by embedding JSON-LD in their top-most HTML web page (e.g. at https://example.com/):
 

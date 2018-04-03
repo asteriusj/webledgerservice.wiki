@@ -17,5 +17,6 @@ Welcome to the webledgerservice wiki!
 
 Contents
 
-4. Ledger-Agent-HTTP-API
-[https://github.com/asteriusj/webledgerservice/wiki/4.-Ledger-Agent-HTTP-API]
+[3\. Data Model](https://w3c.github.io/web-ledger/#ledger-agent-http-api) [https://w3c.github.io/web-ledger/#data-model](https://w3c.github.io/web-ledger/#data-model)
+
+[4\. Ledger-Agent-HTTP-API](https://w3c.github.io/web-ledger/#data-model)

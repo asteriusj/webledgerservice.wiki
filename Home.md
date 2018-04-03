@@ -19,6 +19,6 @@ Contents
 
 [Serverless API](https://github.com/asteriusj/webledgerservice/wiki/Serverless-API)
 
-[W3C Data Model](https://w3c.github.io/web-ledger/#data-model)
+[W3C Data Model](https://github.com/asteriusj/webledgerservice/wiki/W3C-Data-Model)
 
 [W3C Ledger-Agent-HTTP-API](https://github.com/asteriusj/webledgerservice/wiki/W3C-Ledger-Agent-HTTP-API)

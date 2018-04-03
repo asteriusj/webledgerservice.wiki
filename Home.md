@@ -21,4 +21,4 @@ Contents
 
 [W3C Data Model](https://w3c.github.io/web-ledger/#data-model)
 
-[W3C Ledger-Agent-HTTP-API](https://w3c.github.io/web-ledger/#Ledger-Agent-HTTP-API)
+[W3C Ledger-Agent-HTTP-API](https://github.com/asteriusj/webledgerservice/wiki/W3C-Ledger-Agent-HTTP-API)

@@ -23,7 +23,7 @@ Such an implemetation can be used as a simple 'standardized' example of open sou
 
 The near term motivation is to use the components as part of a master data management system interagation event logging function. 
 
-The function will also incorporate data source provenence information and the log will provide a tracaable and immutable record of system intergation activity.
+The function will also incorporate data source provenance information and the log will provide a traceable and immutable record of system integration activity.
 
 
 

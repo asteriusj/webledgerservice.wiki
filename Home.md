@@ -1,9 +1,14 @@
 Welcome to the webledgerservice wiki!
 
-# Implementation of The Web Ledger Protocol 1.0
+#Project description
+
+## Implementation of The Web Ledger Protocol 1.0
  A format and protocol for decentralized ledgers on the Web
  [https://w3c.github.io/web-ledger/](https://w3c.github.io/web-ledger/)
 
+
+
+## Service listing
 
 | Service                  	| Example URL                        	| Description                                 	|
 |--------------------------	|------------------------------------	|---------------------------------------------	|
@@ -15,7 +20,7 @@ Welcome to the webledgerservice wiki!
 | ledgerQueryService       	| GET /ledger-agents/{agent}/query   	| Query the current state of the ledger.      	|
 
 
-Contents
+##Wiki Contents
 
 [Serverless API](https://github.com/asteriusj/webledgerservice/wiki/Serverless-API)
 

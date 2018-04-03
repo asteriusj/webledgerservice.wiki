@@ -1,19 +1,66 @@
-4. Ledger Agent HTTP API
+[https://w3c.github.io/web-ledger/#ledger-agent-http-api](https://w3c.github.io/web-ledger/#ledger-agent-http-api)
+
+4\. Ledger Agent HTTP API
+-------------------------
+
 The previous section defined the data model and messages that can be used to create and operate a ledger. This section provides the Ledger Agent HTTP API endpoints that may be used in conjunction with the messages in the previous section to create and operate a ledger.
 
-Service	Example URL	Description
-ledgerAgentCreateService	POST /ledger-agents	Create a ledger agent.
-ledgerAgentListService	GET /ledger-agents	Get all ledger agents.
-ledgerAgentStatusService	GET /ledger-agents/{agent}	Get the current status of the ledger agent.
-ledgerEventService	POST /ledger-agents/{agent}/events	Request the addition of an event to ledger.
-ledgerBlockService	GET /ledger-agents/{agent}/blocks	Get a specific block from the ledger.
-ledgerQueryService	GET /ledger-agents/{agent}/query	Query the current state of the ledger.
+Issue 3: The Ledger Agent HTTP API is a Work in Progress
 
+Note that the API proposed here only has one implementation and, while designed to be flexible, does not have enough deployment experience to be used in production systems that require strong interoperability guarantees. This is a work in progress.
 
-4.1 Discovering Service Endpoints
-A website may provide service endpoint discover by embedding JSON-LD in their top-most HTML web page (e.g. at https://example.com/):
+Issue 4: ledgerAgentStatusService at risk
 
-EXAMPLE 6: Example of HTML-based service description
+The \`ledgerAgentStatusService\` may not be necessary. Instead some text could be added indicating that the \`id\` of the Ledger Agent can be retrieved to get its status information.
+
+Service
+
+Example URL
+
+Description
+
+ledgerAgentCreateService
+
+POST /ledger-agents
+
+Create a ledger agent.
+
+ledgerAgentListService
+
+GET /ledger-agents
+
+Get all ledger agents.
+
+ledgerAgentStatusService
+
+GET /ledger-agents/{agent}
+
+Get the current status of the ledger agent.
+
+ledgerEventService
+
+POST /ledger-agents/{agent}/events
+
+Request the addition of an event to ledger.
+
+ledgerBlockService
+
+GET /ledger-agents/{agent}/blocks
+
+Get a specific block from the ledger.
+
+ledgerQueryService
+
+GET /ledger-agents/{agent}/query
+
+Query the current state of the ledger.
+
+### 4.1 Discovering Service Endpoints
+
+A website may provide service endpoint discover by embedding JSON-LD in their top-most HTML web page (e.g. at `https://example.com/`):
+
+Example 6: Example of HTML-based service description
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -21,41 +68,54 @@ EXAMPLE 6: Example of HTML-based service description
     <title>Example Website</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js"></script>
-    <script type="application/ld+json">
-{
+    <script type="application/ld+json"> {
   "@context": "https://w3id.org/discovery/v1",
   "id": "https://example.com/",
   "name": "Example Website",
   "ledgerAgentCreateService": "https://example.com/ledger-agents",
   "ledgerAgentListService": "https://example.com/ledger-agents"
-}
-    </script>
+} </script>
   </head>
   <body>
-    <!-- page content -->
+    <!\-\- page content -->
   </body>
 </html>
-Service descriptions may also be requested via content negotiation. In the following example a JSON-compatible service description is provided (e.g. curl -H "Accept: application/json" https://example.com/):
 
-EXAMPLE 7: Example of a JSON-based service description
+Service descriptions may also be requested via content negotiation. In the following example a JSON-compatible service description is provided (e.g. `curl -H "Accept: application/json" https://example.com/`):
+
+Example 7: Example of a JSON-based service description
+
 {
   "@context": "https://w3id.org/discovery/v1",
   "id": "https://example.com/",
   "name": "Example Website",
   "ledgerAgentCreateService": "https://example.com/ledger-agents",
-  "ledgerAgentListService": "https://example.com/ledger-agents"
-}
+  "ledgerAgentListService": "https://example.com/ledger-agents" }
 
-4.2 Agent Create Service
-A ledger is created by performing an HTTP POST of a LedgerConfigurationBlock to the ledgerAgentCreateService. The following HTTP status codes are defined for this service:
+### 4.2 Agent Create Service
 
-HTTP Status	Description
-201	Ledger creation was successful. The HTTP Location header will contain the URL for the newly created ledger.
-400	Ledger creation failed.
-409	A duplicate ledger exists.
+A ledger is created by performing an HTTP POST of a [LedgerConfigurationBlock](#configuration-block) to the `ledgerAgentCreateService`. The following HTTP status codes are defined for this service:
+
+HTTP Status
+
+Description
+
+201
+
+Ledger creation was successful. The HTTP `Location` header will contain the URL for the newly created ledger.
+
+400
+
+Ledger creation failed.
+
+409
+
+A duplicate ledger exists.
+
 An example exchange of a ledger creation is shown below:
 
-EXAMPLE 8: Ledger creation request
+Example 8: Ledger creation request
+
 POST /ledger-agents HTTP/1.1
 Host: example.com
 Content-Type: application/ld+json
@@ -75,26 +135,23 @@ Accept-Encoding: gzip, deflate
     "storageMechanism": "SequentialList",
     "consensusAlgorithm": {
       "type": "ProofOfSignature2016",
-      "approvedSigner": [
+      "approvedSigner": \[
         "http://blue.example.com/keys/234",
         "http://red.example.com/keys/987",
-      ],
-      "minimumSignaturesRequired":1
-    }
-  },
+      \],
+      "minimumSignaturesRequired":1 } },
   "previousBlock": {
-    "hash": "urn:sha256:0000000000000000000000000000000000000000000000000000000000000000"
-  },
+    "hash": "urn:sha256:0000000000000000000000000000000000000000000000000000000000000000" },
   "signature": {
     "type": "RsaSignature2016",
     "created": "2016-10-14T18:35:33Z",
     "creator": "http://blue.example.com/keys/234",
-    "signatureValue": "HvfvRQ57EO...J0Q=="
-  }
-}
+    "signatureValue": "HvfvRQ57EO...J0Q==" } }
+
 If the creation of the ledger was successful, an HTTP 201 status code is expected in return:
 
-EXAMPLE 9: Successful ledger creation response
+Example 9: Successful ledger creation response
+
 HTTP/1.1 201 Created
 Location: http://ledger.example.com/ledger-agents/example
 Cache-Control: no-cache, no-store, must-revalidate
@@ -103,24 +160,38 @@ Expires: 0
 Date: Fri, 14 Oct 2016 18:35:33 GMT
 Connection: keep-alive
 Transfer-Encoding: chunked
-4.3 Agent List Service
-One can get a list of active ledgers on a server by performing an HTTP GET on the ledgerListService. The following HTTP status codes are defined for this service:
 
-HTTP Status	Description
-200	The list of ledgers was found and will be returned in the body of the response.
-404	The list of ledgers was not found at the given URL.
+### 4.3 Agent List Service
+
+One can get a list of active ledgers on a server by performing an HTTP GET on the `ledgerListService`. The following HTTP status codes are defined for this service:
+
+HTTP Status
+
+Description
+
+200
+
+The list of ledgers was found and will be returned in the body of the response.
+
+404
+
+The list of ledgers was not found at the given URL.
+
 An example exchange of getting a list of ledgers on an HTTP server is shown below:
 
-EXAMPLE 10
+Example 10
+
 GET /ledger-agents HTTP/1.1
 Host: example.com
 Connection: keep-alive
 Accept: application/ld+json, application/json, text/plain, */*
 Accept-Encoding: gzip, deflate, sdch
 Accept-Language: en-US,en;q=0.8
+
 If retrieving the list of ledgers is successful, a HTTP 200 response is expected:
 
-EXAMPLE 11
+Example 11
+
 HTTP/1.1 200 OK
 Cache-Control: no-cache, no-store, must-revalidate
 Pragma: no-cache
@@ -135,7 +206,7 @@ Connection: keep-alive
 Transfer-Encoding: chunked
 
 {
-  "ledgerAgent": [
+  "ledgerAgent": \[
     {
       "id": "https://example.com/ledger-agents/example",
       "name": "example",
@@ -151,10 +222,10 @@ Transfer-Encoding: chunked
         "storageMechanism": "SequentialList",
         "consensusAlgorithm": {
           "type": "ProofOfSignature2016",
-          "approvedSigner": [
+          "approvedSigner": \[
             "https://blue.example.com/keys/234",
             "https://red.example.com/keys/789"
-          ],
+          \],
           "minimumSignaturesRequired": 1
         }
       },
@@ -167,29 +238,42 @@ Transfer-Encoding: chunked
       }
     },
     {
-      ... NEXT_LEDGER_IN_LIST ...
+      ... NEXT\_LEDGER\_IN_LIST ...
     }
-  ]
+  \]
 }
 
-4.4 Agent Status Service
-The metadata related to a ledger agent may be fetched by performing an HTTP GET on the ledgerAgentStatusService. The following HTTP status codes are defined for this service:
+### 4.4 Agent Status Service
 
-HTTP Status	Description
-200	The ledger agent status was found and will be returned in the body of the response.
-404	The ledger agent status was not found at the given URL.
+The metadata related to a ledger agent may be fetched by performing an HTTP GET on the `ledgerAgentStatusService`. The following HTTP status codes are defined for this service:
+
+HTTP Status
+
+Description
+
+200
+
+The ledger agent status was found and will be returned in the body of the response.
+
+404
+
+The ledger agent status was not found at the given URL.
+
 An example exchange of fetching metadata for a ledger is shown below:
 
-EXAMPLE 12
+Example 12
+
 GET /ledger-agents/example HTTP/1.1
 Host: example.com
 Connection: keep-alive
 Accept: application/ld+json, application/json, text/plain, */*
 Accept-Encoding: gzip, deflate, sdch
 Accept-Language: en-US,en;q=0.8
+
 If retrieving the ledger metadata is successful, an HTTP 200 response is expected:
 
-EXAMPLE 13
+Example 13
+
 HTTP/1.1 200 OK
 Cache-Control: no-cache, no-store, must-revalidate
 Pragma: no-cache
@@ -218,32 +302,41 @@ Transfer-Encoding: chunked
     "storageMechanism": "SequentialList",
     "consensusAlgorithm": {
       "type": "ProofOfSignature2016",
-      "approvedSigner": [
+      "approvedSigner": \[
         "https://blue.example.com/keys/234",
         "https://red.example.com/keys/789"
-      ],
-      "minimumSignaturesRequired":1
-    }
-  },
+      \],
+      "minimumSignaturesRequired":1 } },
   "latestBlock": {
     "id": "did:de7adbe7-79f2-425a-9dfb-76a234782f30/blocks/1",
-    "hash": "urn:sha256:7eb0603c9a3982284c7db09b1eb40bc85a1177bdc594b027fba0e746b79db15b"
-  },
+    "hash": "urn:sha256:7eb0603c9a3982284c7db09b1eb40bc85a1177bdc594b027fba0e746b79db15b" },
   "nextBlock": {
-    "id": "did:de7adbe7-79f2-425a-9dfb-76a234782f30/blocks/2"
-  }
-}
+    "id": "did:de7adbe7-79f2-425a-9dfb-76a234782f30/blocks/2" } }
 
-4.5 Ledger Append Service
-Appending to a ledger can be achieved by performing an HTTP POST of a LedgerStorageBlock to the ledgerAppendService. The following HTTP status codes are defined for this service:
+### 4.5 Ledger Append Service
 
-HTTP Status	Description
-201	The ledger block was sucessfully appended.
-400	The ledger block failed to be appended.
-409	The ledger block with the given identifier already exists.
+Appending to a ledger can be achieved by performing an HTTP POST of a [LedgerStorageBlock](#storage-block) to the `ledgerAppendService`. The following HTTP status codes are defined for this service:
+
+HTTP Status
+
+Description
+
+201
+
+The ledger block was sucessfully appended.
+
+400
+
+The ledger block failed to be appended.
+
+409
+
+The ledger block with the given identifier already exists.
+
 An example of an event being appended to a ledger is shown below:
 
-EXAMPLE 14
+Example 14
+
 POST /ledger-agents/example/events HTTP/1.1
 Host: example.com
 Connection: keep-alive
@@ -254,29 +347,26 @@ Accept-Encoding: gzip, deflate
 Accept-Language: en-US,en;q=0.8
 
 {
-  "@context": ["https://w3id.org/web-ledger/v1", "https://w3id.org/fema/v1"],
+  "@context": \["https://w3id.org/web-ledger/v1", "https://w3id.org/fema/v1"\],
   "type": "LedgerStorageEvent",
-  "setObject": [{
+  "setObject": \[{
     "id": "https://fema.gov/credentials/9754457",
-    "type": ["Credential", "EmergencyResponderCredential"],
+    "type": \["Credential", "EmergencyResponderCredential"\],
     "claim": {
       "id": "did:bc380e48-a6d9-4602-ab20-1beb403d4bcc",
       "emsLicense": {
         "id": "ems:FF-12-01655",
-        "status": "valid"
-      }
-    }
-  }],
+        "status": "valid" } } }\],
   "signature": {
     "type": "RsaSignature2016",
     "created": "2016-10-14T19:47:15Z",
     "creator": "https://example.com/keys/fema-key-1",
-    "signatureValue": "JoS27wqaTX...s0mpBFMgXIMw=="
-  }
-}
+    "signatureValue": "JoS27wqaTX...s0mpBFMgXIMw==" } }
+
 If the storage attempt is successful, a HTTP 200 response is expected:
 
-EXAMPLE 15
+Example 15
+
 HTTP/1.1 201 Created
 Location: https://example.com/ledger-agents/example/events?id=d1328828-3d44-4e14-9c3a-263af54ed032
 Cache-Control: no-cache, no-store, must-revalidate
@@ -286,24 +376,37 @@ Date: Fri, 14 Oct 2016 19:47:16 GMT
 Connection: keep-alive
 Transfer-Encoding: chunked
 
-4.6 Ledger Block Service
-A ledger read for an block is achieved by performing an HTTP GET on a ledger block identifier. The list of ledger blocks is available by performing an HTTP GET on the ledgerBlockService. The following HTTP status codes are defined for this service:
+### 4.6 Ledger Block Service
 
-HTTP Status	Description
-200	Retrieval of the ledger block was successful.
-404	The ledger block was not found at the given URL.
+A ledger read for an block is achieved by performing an HTTP GET on a ledger block identifier. The list of ledger blocks is available by performing an HTTP GET on the `ledgerBlockService`. The following HTTP status codes are defined for this service:
+
+HTTP Status
+
+Description
+
+200
+
+Retrieval of the ledger block was successful.
+
+404
+
+The ledger block was not found at the given URL.
+
 An example retrieval of a ledger block is shown below:
 
-EXAMPLE 16
+Example 16
+
 GET /ledger-agents/example/blocks?id=did:de7adbe7-79f2-425a-9dfb-76a234782f30/blocks/2 HTTP/1.1
 Host: example.com
 Connection: keep-alive
 Accept: application/ld+json, application/json, text/plain, */*
 Accept-Encoding: gzip, deflate, sdch
 Accept-Language: en-US,en;q=0.8
+
 If the ledger block retrieval is successful, a HTTP 200 response is expected:
 
-EXAMPLE 17
+Example 17
+
 HTTP/1.1 200 OK
 Cache-Control: no-cache, no-store, must-revalidate
 Pragma: no-cache
@@ -318,58 +421,66 @@ Connection: keep-alive
 Transfer-Encoding: chunked
 
 {
-  "@context": ["https://w3id.org/web-ledger/v1", "https://w3id.org/fema/v1"],
+  "@context": \["https://w3id.org/web-ledger/v1", "https://w3id.org/fema/v1"\],
   "id": "did:de7adbe7-79f2-425a-9dfb-76a234782f30/blocks/2",
   "type": "LedgerStorageBlock",
-  "setObject": [{
+  "setObject": \[{
     "id": "https://fema.gov/credentials/9754457",
-    "type": ["Credential", "EmergencyResponderCredential"],
+    "type": \["Credential", "EmergencyResponderCredential"\],
     "claim": {
       "id": "did:bc380e48-a6d9-4602-ab20-1beb403d4bcc",
       "emsLicense": {
         "id": "ems:FF-12-01655",
-        "status": "valid"
-      }
-    }
-  }],
+        "status": "valid" } } }\],
   "previousBlock": {
     "id": "did:de7adbe7-79f2-425a-9dfb-76a234782f30/blocks/1",
-    "hash": "urn:sha256:7eb0603c9a3982284c7db09b1eb40bc85a1177bdc594b027fba0e746b79db15b"
-  },
+    "hash": "urn:sha256:7eb0603c9a3982284c7db09b1eb40bc85a1177bdc594b027fba0e746b79db15b" },
   "signature": {
     "type": "RsaSignature2016",
     "created": "2016-10-14T19:47:15Z",
     "creator": "http://example.com/keys/789",
-    "signatureValue": "JoS27wqa...BFMgXIMw=="
-  }
-}
+    "signatureValue": "JoS27wqa...BFMgXIMw==" } }
 
-4.7 Ledger Query Service
-The current state machine of a ledger may be queried by performing an HTTP GET on the ledgerQueryService. The following HTTP status codes are defined for this service:
+### 4.7 Ledger Query Service
 
-HTTP Status	Description
-200	Retrieval of the latest state machine object was successful.
-400	The query was malformed.
-404	The given state machine object was not found.
+The current state machine of a ledger may be queried by performing an HTTP GET on the `ledgerQueryService`. The following HTTP status codes are defined for this service:
+
+HTTP Status
+
+Description
+
+200
+
+Retrieval of the latest state machine object was successful.
+
+400
+
+The query was malformed.
+
+404
+
+The given state machine object was not found.
+
 An example query of a state machine in a ledger is shown below:
 
-EXAMPLE 18
+Example 18
+
 GET /ledger-agents/example/query?id=http://www.coupon-clearing.org/coupons/486211708 HTTP/1.1
 Host: example.com
 Connection: keep-alive
 Accept: application/ld+json, application/json, text/plain, */*
 Accept-Encoding: gzip, deflate, sdch
 Accept-Language: en-US,en;q=0.8
+
 If the query is successful, a HTTP 200 response is expected:
 
-EXAMPLE 19
+Example 19
+
 {
   "id": "http://www.coupon-clearing.org/coupons/486211708",
-  "type": ["Credential", "DiscountCoupon"],
+  "type": \["Credential", "DiscountCoupon"\],
   "claim": {
     "id": "upc:956578900933",
     "discount": "$3",
     "description": "Discount when you buy 5 pounds of JuicyGreen Apples",
-    "status": "redeemed"
-  }
-}
+    "status": "redeemed" } }

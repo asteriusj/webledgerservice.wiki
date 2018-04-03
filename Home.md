@@ -14,3 +14,8 @@ Welcome to the webledgerservice wiki!
 | ledgerBlockService       	| GET /ledger-agents/{agent}/blocks  	| Get a specific block from the ledger.       	|
 | ledgerQueryService       	| GET /ledger-agents/{agent}/query   	| Query the current state of the ledger.      	|
 
+
+Contents
+
+4. Ledger-Agent-HTTP-API
+[https://github.com/asteriusj/webledgerservice/wiki/4.-Ledger-Agent-HTTP-API]

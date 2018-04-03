@@ -17,8 +17,8 @@ Welcome to the webledgerservice wiki!
 
 Contents
 
-[Serverless API](https://w3c.github.io/web-ledger/#Serverlessl)
+[Serverless API](https://github.com/asteriusj/webledgerservice/wiki/Serverless-API)
 
 [W3C Data Model](https://w3c.github.io/web-ledger/#data-model)
 
-[W3C Ledger-Agent-HTTP-API](https://w3c.github.io/web-ledger/#Ledger-Agent-HTTP-AP)
+[W3C Ledger-Agent-HTTP-API](https://w3c.github.io/web-ledger/#Ledger-Agent-HTTP-API)

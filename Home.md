@@ -43,7 +43,7 @@ The function will also incorporate data source provenence information and the lo
 
 [Serverless API](https://github.com/asteriusj/webledgerservice/wiki/Serverless-API)
 
-[W3C Terminology] (https://github.com/asteriusj/webledgerservice/wiki/W3C-Terminology)
+[W3C Terminology](https://github.com/asteriusj/webledgerservice/wiki/W3C-Terminology)
 
 [W3C Data Model](https://github.com/asteriusj/webledgerservice/wiki/W3C-Data-Model)
 

@@ -39,7 +39,7 @@ The function will also incorporate data source provenance information and the lo
 | ledgerQueryService       	| GET /ledger-agents/{agent}/query   	| Query the current state of the ledger.      	|
 
 
-##Wiki Contents
+## Wiki Contents
 
 [Serverless API](https://github.com/asteriusj/webledgerservice/wiki/Serverless-API)
 
